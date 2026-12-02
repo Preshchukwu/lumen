@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUMEN Motors: Drive the future</title>
+<meta name="description" content="Explore the Lumen range in motion: fly through the body, see the powertrain, step inside.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" id="mark">LUMEN</a>
+  <nav id="navLinks"></nav>
+  <a class="btn btn-sm" href="#drive" data-book>Book a test drive <i>→</i></a>
+</header>
+
+<!-- ============ JOURNEY ============ -->
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <div class="scene" id="scene"></div>
+    <div class="scene end" id="sceneEnd"></div>
+    <video id="vFly" muted playsinline preload="auto"></video>
+    <video id="vRoom" muted playsinline preload="auto"></video>
+    <div class="vignette"></div>
+    <div class="flash" id="flash"></div>
+
+    <div class="title" id="title">
+      <p class="eyebrow" id="carSub"></p>
+      <h1 id="carName"></h1>
+      <button class="btn" id="enterBtn">Explore inside <i>→</i></button>
+      <p class="hint" id="hint">Hover the car, then click to go inside</p>
+    </div>
+    <button class="btn btn-ghost ext-btn" id="extBtn">← Exterior</button>
+
+    <div class="zones" id="zones"></div>
+    <div class="zone-card" id="zoneCard" aria-live="polite"></div>
+
+    <div class="hotspots" id="hotspots"></div>
+    <div class="xray-label" id="xrayLabel">Pick a system</div>
+
+    <aside class="panel" id="panel">
+      <p class="eyebrow" id="pTag"></p>
+      <h2 id="pTitle"></h2>
+      <p id="pText"></p>
+      <ul id="pList"></ul>
+      <div class="panel-actions">
+        <button class="btn btn-ghost" id="backBtn">← Back to x-ray</button>
+        <a class="btn" href="#drive" data-book>Test drive <i>→</i></a>
+      </div>
+    </aside>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="rail" id="rail" aria-label="Choose a model"></div>
+  </div>
+</section>
+
+<!-- ============ LANDING ============ -->
+<main>
+  <section class="band stats" id="stats"></section>
+
+  <section class="band" id="technology">
+    <div class="wrap head-row">
+      <div>
+        <p class="eyebrow rv">Technology</p>
+        <h2 class="big rv"><span id="techCar"></span> <em>Engineered, not assembled.</em></h2>
+      </div>
+      <div class="arrows rv"><button id="fPrev" aria-label="Previous">←</button><button id="fNext" aria-label="Next">→</button></div>
+    </div>
+    <div class="h-scroll" id="features"></div>
+  </section>
+
+  <section class="band feature-full" id="interior">
+    <div class="full-img" id="interiorImg"></div>
+    <div class="wrap over">
+      <p class="eyebrow rv">Inside</p>
+      <h2 class="big rv">Premium<br>interior.</h2>
+      <p class="rv lead">A cockpit built around the driver: head-up display, one wide screen, and every control where your hand expects it.</p>
+      <a class="btn rv" href="#drive" data-book>Sit in one <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="band" id="models">
+    <div class="wrap">
+      <p class="eyebrow rv">The range</p>
+      <h2 class="big rv">Find your <em>Lumen.</em></h2>
+      <div class="cards" id="modelCards"></div>
+    </div>
+  </section>
+
+  <section class="band dealer" id="dealers">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow rv">Dealers & service</p>
+        <h2 class="big rv">Close to you.</h2>
+        <p class="lead rv">Showrooms, servicing and a customer-care line. Replace this block with your real locations and map embed.</p>
+      </div>
+      <ul class="dealer-list rv">
+        <li><b>Lagos</b><span>Showroom · Service · Charging</span></li>
+        <li><b>Abuja</b><span>Showroom · Service</span></li>
+        <li><b>Port Harcourt</b><span>Showroom</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band cta" id="drive">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow rv">Test drive</p>
+        <h2 class="big rv">Feel it <em>move.</em></h2>
+        <p class="lead rv">Tell us where you are and which model. A specialist will confirm a slot.</p>
+      </div>
+      <form class="form rv" id="form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Model<select name="model" id="modelSelect"></select></label>
+        <label>City<input name="city" autocomplete="address-level2"></label>
+        <button class="btn" type="submit">Request test drive <i>→</i></button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <h2 class="foot-line">Making every mile<br><em>worth remembering.</em></h2>
+    <a class="btn" href="#drive" data-book>Book a test drive <i>→</i></a>
+  </div>
+
+  <div class="wrap foot-grid">
+    <div class="foot-news">
+      <h4>Stay in the loop</h4>
+      <p>New arrivals, private drive days and service offers. No spam.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="Your email" aria-label="Email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="foot-col"><h4>Models</h4><a href="#models">LUMEN GT</a><a href="#models">LUMEN X</a><a href="#technology">Technology</a><a href="#interior">Interior</a></div>
+    <div class="foot-col"><h4>Owners</h4><a href="#">Service booking</a><a href="#">Warranty</a><a href="#">Finance</a><a href="#">Customer care</a></div>
+    <div class="foot-col"><h4>Visit</h4><a href="#dealers">Showrooms</a><a href="#drive">Test drive</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    <div class="foot-col"><h4>Social</h4><a href="#">Instagram</a><a href="#">X</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
+  </div>
+
+  <div class="wrap legal">
+    <span>© 2026 LUMEN Motors · Privacy & Legal · Cookies · Data Privacy</span>
+    <span>Concept build. All names, specs and prices are placeholders.</span>
+  </div>
+  <div class="giant" aria-hidden="true">LUMEN</div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
